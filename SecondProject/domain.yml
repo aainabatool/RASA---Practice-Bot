@@ -1,0 +1,31 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - thank
+  - order_pizza
+
+entities:
+ - food
+
+responses:
+  utter_greet:
+  - text: "Hey! How are you?"
+
+  utter_goodbye:
+  - text: "Bye"
+
+  utter_thank:
+  - text: "You are welcome. It was my pleasure to assist yoou."  
+
+  utter_order_pizza:
+   - text: "Sure what kind of pizza you want? "
+
+actions:
+ - action_extract_food_entity
+
+
+session_config:
+  session_expiration_time: 60               #session in secs(if no user activity within 60 sec, session expires)
+  carry_over_slots_to_new_session: true     #slot value retained when new session begins
